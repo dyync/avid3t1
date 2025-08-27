@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
   redis:
     image: redis:latest
@@ -7,7 +9,7 @@ services:
     networks:
       - sys_net
     volumes:
-      - /redis:/redis
+      - redis_data:/data
     restart: unless-stopped
 
   vid:
@@ -29,12 +31,17 @@ services:
       - ../logs:/usr/src/app/logs
       - /models:/models
       - /tmp:/tmp
+      - ./videos:/usr/src/app/videos  # ADD THIS LINE - MOST IMPORTANT
     runtime: nvidia
     depends_on:
       - redis
     restart: unless-stopped
-    
+
 networks:
   sys_net:
     name: sys_net
     driver: bridge
+
+volumes:
+  redis_data:  # For Redis persistence
+    driver: local

@@ -75,7 +75,7 @@ def export_frames_to_video(frames, output_path, fps=10):
 
 def generate_video(model_id, input_image_path, device, torch_dtype, variant, 
                   decode_chunk_size=8, motion_bucket_id=180, noise_aug_strength=0.1,
-                  output_path="output_svd.mp4", fps=10):
+                  output_path="/usr/src/app/videos/output_svd.mp4", fps=10):  # Changed path
     try:
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [generate_video] trying to load pipeline: {model_id}')
         load_pipeline(model_id, device, torch_dtype, variant)
@@ -137,7 +137,7 @@ async def get_video(video_name: str):
     Serve generated MP4 videos.
     Example: /videos/output_svd.mp4
     """
-    video_path = f"./{video_name}"
+    video_path = f"/usr/src/app/videos/{video_name}"  # Updated path
     if not os.path.exists(video_path):
         raise HTTPException(status_code=404, detail="Video not found")
     if not video_name.lower().endswith('.mp4'):
